@@ -1,0 +1,14 @@
+{
+  "name": "docsum",
+  "version": "1.0.0",
+  "description": "docsum: a lightweight local AI document summarizer powered by Ollama.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "mammoth": "^1.12.0",
+    "pdf-parse": "^2.4.5"
+  }
+}

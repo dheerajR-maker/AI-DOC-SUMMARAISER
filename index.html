@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>docsum</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">docsum</p>
+        <h1>Turn long documents into clean, useful summaries.</h1>
+        <p class="lede">
+          Upload a PDF, DOCX, or text-based file, choose a local Ollama model,
+          and get a structured response with key points and action items.
+        </p>
+        <p class="lede">
+          Local-first setup: run Ollama, pull a model, then summarize privately on your own machine.
+        </p>
+      </section>
+
+      <section class="app-card">
+        <form id="summarizer-form" class="summarizer-form">
+          <label class="input-group">
+            <span>Ollama model</span>
+            <input
+              id="model"
+              type="text"
+              placeholder="llama3.2:3b"
+              autocomplete="off"
+            />
+          </label>
+          <p class="helper-text">Example: `llama3.2:3b`. Install it first with `ollama pull llama3.2:3b`.</p>
+
+          <label class="input-group">
+            <span>Upload a document</span>
+            <input id="file-input" type="file" accept=".txt,.md,.json,.csv,.log,.html,.xml,.pdf,.docx" />
+          </label>
+
+          <label class="input-group">
+            <span>Or paste document text</span>
+            <textarea
+              id="document-text"
+              rows="14"
+              placeholder="Paste your document here..."
+            ></textarea>
+          </label>
+
+          <div class="controls">
+            <label class="input-group">
+              <span>Summary length</span>
+              <select id="summary-length">
+                <option value="concise">Concise</option>
+                <option value="detailed">Detailed</option>
+                <option value="executive">Executive</option>
+              </select>
+            </label>
+
+            <label class="input-group">
+              <span>Focus area</span>
+              <input
+                id="focus"
+                type="text"
+                placeholder="Example: risks, action items, financial insights"
+              />
+            </label>
+          </div>
+
+          <button id="submit-button" type="submit">Summarize Document</button>
+        </form>
+
+        <section class="result-card">
+          <div class="result-header">
+            <h2>Summary</h2>
+            <p id="status-text">Ready when you are.</p>
+          </div>
+          <pre id="summary-output" class="summary-output">Your summary will appear here.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
